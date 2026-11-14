@@ -4,12 +4,12 @@ title: Amir Mano - Research
 description: Amir Mano's research on how musical training shapes the brain, using multimodal MRI, structural connectomics, and naturalistic fMRI.
 nav: research
 ---
-{% from "macros.njk" import photoGrid %}
+{% from "macros.njk" import photoGrid with context %}
 <section id="research">
     <h2>Research Projects</h2>
     <div class="card-grid">
         <div class="card card-wide">
-            <h3>Naturalistic Music &amp; Brain Dynamics <span class="status-tag">Current</span></h3>
+            <h3 class="heading-with-tag">Naturalistic Music &amp; Brain Dynamics <span class="status-tag">Current</span></h3>
             <div class="card-body">
                 <div class="card-text">
                     <p>
@@ -30,13 +30,13 @@ nav: research
                     </p>
                 </div>
                 <div class="card-image">
-                    <img src="{{ '/images/naturalistic.jpg' | url }}" alt="Illustration of a brain processing an original musical composition, with waveforms, sheet music, and dynamic inter-subject correlation (DISC) brain maps" loading="lazy">
+                    <img src="{{ responsiveImages['/images/naturalistic.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/naturalistic.jpg'] | srcset }}" sizes="(max-width: 720px) 90vw, 450px" width="1408" height="768" alt="Illustration of a brain processing an original musical composition, with waveforms, sheet music, and dynamic inter-subject correlation (DISC) brain maps" loading="lazy">
                 </div>
             </div>
         </div>
 
         <div class="card card-wide">
-            <h3>Music Learning &amp; Longitudinal Neuroplasticity <span class="status-tag">MSc &rarr; PhD Planned</span></h3>
+            <h3 class="heading-with-tag">Music Learning &amp; Longitudinal Neuroplasticity <span class="status-tag">MSc &rarr; PhD Planned</span></h3>
             <div class="card-body">
                 <div class="card-text">
                     <p>
@@ -66,7 +66,7 @@ nav: research
                     </p>
                 </div>
                 <div class="card-image">
-                    <img src="{{ '/images/learning.jpg' | url }}" alt="Diagram of a brain connected to musical instruments, illustrating sensory, cognitive, and memory systems engaged during instrument learning, from novice to expert" loading="lazy">
+                    <img src="{{ responsiveImages['/images/learning.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/learning.jpg'] | srcset }}" sizes="(max-width: 720px) 90vw, 450px" width="1408" height="768" alt="Diagram of a brain connected to musical instruments, illustrating sensory, cognitive, and memory systems engaged during instrument learning, from novice to expert" loading="lazy">
                 </div>
             </div>
         </div>
@@ -82,9 +82,9 @@ nav: research
             {{ photoGrid([
                 {src: "/images/research_2.jpg", alt: "Presenting research findings", caption: "Presenting research findings — OHBM Annual Meeting (2026)"},
                 {src: "/images/research_3.jpg", alt: "Amir Mano with his research poster", caption: "With a research poster"},
-                {src: "/images/research_4.jpg", alt: "Best Poster Presentation award certificate", caption: "Best Poster Presentation Award, Israeli Pre-OHBM & ISMRM Conference (2026)"},
+                {src: "/images/research_4.jpg", alt: "Best Poster Presentation award certificate", caption: "Best Poster Presentation Award, Israeli Pre-OHBM & ISMRM Conference (2026)", fit: "contain"},
                 {src: "/images/research_5.jpg", alt: "Presenting at a research conference", caption: "Presenting at the Israeli Pre-OHBM & ISMRM Conference (2026)"},
-                {src: "/images/Poster.jpg", alt: "OHBM conference poster", caption: "Poster session, OHBM Annual Meeting"}
+                {src: "/images/Poster.jpg", alt: "OHBM conference poster", caption: "Poster session, OHBM Annual Meeting", fit: "contain"}
             ]) }}
         </div>
     </div>
@@ -105,7 +105,7 @@ nav: research
         <div class="media-card">
             <h3>MSc Thesis</h3>
             <a href="https://drive.google.com/file/d/1S3CKxrnTsdMMy9dnsbOTk8vzZS_41xpu/view?usp=drive_link" target="_blank" rel="noopener">
-                <img src="{{ '/images/Thesis_1.png' | url }}" alt="Title page of Amir Mano's MSc thesis, 'Gray Matter Plasticity Induced by Learning a Musical Instrument' — opens the full PDF on Google Drive" loading="lazy">
+                <img src="{{ responsiveImages['/images/Thesis_1.png'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/Thesis_1.png'] | srcset }}" sizes="(max-width: 720px) 90vw, 320px" width="1654" height="2339" alt="Title page of Amir Mano's MSc thesis, 'Gray Matter Plasticity Induced by Learning a Musical Instrument' — opens the full PDF on Google Drive" loading="lazy">
             </a>
         </div>
     </div>

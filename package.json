@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-img": "^7.1.1",
     "linkinator": "^8.0.3"
   }
 }

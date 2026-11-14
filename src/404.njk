@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 ---
 <section id="not-found">
     <div class="not-found-image">
-        <img src="{{ '/images/research_1.jpg' | url }}" alt="Painted illustration of a brain with colorful musical notes scattering from its surface" loading="lazy">
+        <img src="{{ responsiveImages['/images/research_1.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/research_1.jpg'] | srcset }}" sizes="(max-width: 720px) 90vw, 600px" alt="Painted illustration of a brain with colorful musical notes scattering from its surface" loading="lazy">
     </div>
     <h2>404 — Somewhere between the brain and the music, we lost the connection.</h2>
     <p>

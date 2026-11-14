@@ -8,7 +8,7 @@ nav: home
     <h2>About Me</h2>
     <div class="about-grid">
         <div class="about-photo">
-            <img src="{{ '/images/Amir_Mano.jpg' | url }}" alt="Amir Mano" loading="lazy">
+            <img src="{{ responsiveImages['/images/Amir_Mano.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/Amir_Mano.jpg'] | srcset }}" sizes="260px" alt="Amir Mano" width="1077" height="1388" fetchpriority="high">
         </div>
         <div class="about-text">
             <p class="lead">How does learning music change the brain?</p>

@@ -78,7 +78,7 @@ header {
     position: relative;
     background-image:
         linear-gradient(160deg, rgba(76, 29, 149, 0.88), rgba(109, 40, 217, 0.78)),
-        url("../images/Designer (1) bg.jpeg");
+        url("../images/header-bg.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -213,6 +213,10 @@ h2::after {
 .about-photo img {
     width: 260px;
     max-width: 100%;
+    /* height:auto is required: the <img> carries width/height attributes (to
+       reserve layout space), and without it the HTML height wins over
+       aspect-ratio and the circle stretches into a tall oval. */
+    height: auto;
     aspect-ratio: 1;
     object-fit: cover;
     object-position: 50% 18%;
@@ -299,7 +303,16 @@ h2::after {
     background: var(--color-brass-light);
     padding: 0.2em 0.7em;
     border-radius: var(--radius-sm);
-    margin-left: var(--space-1);
+}
+
+/* Title + status tag as flex items: when the tag doesn't fit beside the
+   title (phones), it drops to its own line flush-left instead of keeping an
+   inline margin that left it oddly indented. */
+.heading-with-tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
 }
 
 .page-cta {
@@ -332,9 +345,13 @@ h2::after {
     color: inherit;
 }
 
+/* Same 56px box as img.explore-icon below, so an emoji-icon card and an
+   image-icon card line up their headings side by side. */
 .explore-icon {
     display: block;
     font-size: 2.5rem;
+    line-height: 56px;
+    height: 56px;
     margin-bottom: var(--space-2);
 }
 
@@ -472,9 +489,14 @@ img.explore-icon {
     color: var(--color-text-muted);
 }
 
+/* No forced aspect ratio: the clips mix portrait and landscape phone
+   recordings, and a fixed 16:9 box shrank portrait clips to a thin strip.
+   The poster image gives the element its natural shape before playback. */
 .media-card video {
+    display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: 480px;
     object-fit: contain;
     border-radius: var(--radius-md);
     /* Letterboxing matte for the video element, not a brand/on-primary color. */
@@ -485,7 +507,37 @@ img.explore-icon {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--space-3);
-    align-items: center;
+    align-items: start;
+}
+
+/* Desktop: two columns - the landscape clips stack on the left and the
+   portrait clip (marked `tall: true` in the videoGrid data) spans all their
+   rows on the right, so the mixed-shape clips form one tidy block instead of
+   a ragged row of differently sized cards plus an orphan. */
+@media (min-width: 721px) {
+    .video-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: row dense;
+        max-width: 960px;
+        margin-inline: auto;
+        align-items: stretch;
+    }
+
+    .video-grid .media-card {
+        grid-column: 1;
+    }
+
+    .video-grid .media-card--tall {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .video-grid .media-card--tall video {
+        max-height: none;
+    }
 }
 
 .media-card--wide {
@@ -494,15 +546,31 @@ img.explore-icon {
 
 .photo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: var(--space-2);
 }
 
+/* Most gallery photos are portrait phone shots (3:4), so thumbnails use that
+   ratio instead of a fixed short height - a 180px-tall crop cut off heads and
+   the middle of posters. object-position favors the top, where faces usually
+   are. Photos that must not be cropped at all (documents, certificates) pass
+   `fit: "contain"` to the photoGrid macro. */
 .photo-grid img {
     width: 100%;
-    height: 180px;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-height: none;
     object-fit: cover;
+    object-position: 50% 25%;
     border-radius: var(--radius-sm);
+}
+
+.photo-grid img.fit-contain {
+    object-fit: contain;
+    object-position: center;
+    /* Transparent rather than a tint: a colored fill showed as a large empty
+       band above/below a landscape document in the tall 3:4 frame. */
+    background: transparent;
 }
 
 .photo-grid figcaption {
@@ -653,11 +721,29 @@ img.explore-icon {
     display: none;
 }
 
+.lightbox {
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
 .lightbox img {
     max-width: min(90vw, 900px);
-    max-height: 85vh;
+    max-height: 80vh;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-md);
+}
+
+.lightbox-caption {
+    color: var(--color-on-primary);
+    text-align: center;
+    font-size: 0.95rem;
+    max-width: min(90vw, 700px);
+}
+
+.lightbox-caption:empty,
+.lightbox.is-single .lightbox-prev,
+.lightbox.is-single .lightbox-next {
+    display: none;
 }
 
 .lightbox-close {

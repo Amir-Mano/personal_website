@@ -50,14 +50,36 @@
     var focusable = [prevBtn, closeBtn, nextBtn];
     var lastFocused = null;
     var galleryItems = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+    var lightboxCaption = lightbox.querySelector(".lightbox-caption");
     var currentIndex = -1;
+
+    if (galleryItems.length < 2) {
+      lightbox.classList.add("is-single");
+      focusable = [closeBtn];
+    }
+
+    // Gallery thumbnails are small generated copies; `data-full` points at
+    // the original, which is what the lightbox should show.
+    var fullSrc = function (img) {
+      return img.getAttribute("data-full") || img.currentSrc || img.src;
+    };
+
+    // Neighbours' full-size images aren't fetched yet; warm them up so
+    // prev/next doesn't flash an empty frame.
+    var preload = function (index) {
+      var item = galleryItems[(index + galleryItems.length) % galleryItems.length];
+      if (item) new Image().src = fullSrc(item);
+    };
 
     var showImage = function (index) {
       if (!galleryItems.length) return;
       currentIndex = (index + galleryItems.length) % galleryItems.length;
       var img = galleryItems[currentIndex];
-      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.src = fullSrc(img);
       lightboxImg.alt = img.alt || "";
+      if (lightboxCaption) lightboxCaption.textContent = img.getAttribute("data-caption") || "";
+      preload(currentIndex + 1);
+      preload(currentIndex - 1);
     };
 
     var openLightbox = function (trigger, index) {
@@ -70,7 +92,7 @@
 
     var closeLightbox = function () {
       lightbox.hidden = true;
-      lightboxImg.src = "";
+      lightboxImg.removeAttribute("src");
       document.body.classList.remove("no-scroll");
       if (lastFocused) {
         lastFocused.focus();
@@ -110,9 +132,9 @@
       if (lightbox.hidden) return;
       if (event.key === "Escape") {
         closeLightbox();
-      } else if (event.key === "ArrowLeft") {
+      } else if (event.key === "ArrowLeft" && galleryItems.length > 1) {
         showImage(currentIndex - 1);
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === "ArrowRight" && galleryItems.length > 1) {
         showImage(currentIndex + 1);
       } else if (event.key === "Tab") {
         event.preventDefault();
