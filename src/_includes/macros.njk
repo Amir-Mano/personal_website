@@ -1,9 +1,14 @@
+{#
+  Optional `short` on a photo or video: the label shown under it. `caption`
+  stays the full description - used by the lightbox caption (photos) and the
+  aria-label (videos) - so a terse label loses no information.
+#}
 {% macro photoGrid(images) %}
 <div class="photo-grid">
     {% for image in images %}
     <figure class="photo-item">
         <img src="{{ responsiveImages[image.src] | fallbackSrc }}" srcset="{{ responsiveImages[image.src] | srcset }}" sizes="(max-width: 720px) 45vw, 340px" data-full="{{ image.src | url }}" alt="{{ image.alt }}" loading="lazy" decoding="async" data-lightbox{% if image.caption %} data-caption="{{ image.caption }}"{% endif %}{% if image.fit == "contain" %} class="fit-contain"{% endif %}>
-        {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+        {% if image.caption %}<figcaption>{{ image.short or image.caption }}</figcaption>{% endif %}
     </figure>
     {% endfor %}
 </div>
@@ -14,8 +19,23 @@
     {% for item in sources %}
     <div class="media-card{% if item.tall %} media-card--tall{% endif %}">
         <video controls preload="none" playsinline src="{{ item.src | url }}" poster="{{ item.poster | url }}"{% if item.caption %} aria-label="{{ item.caption }}"{% endif %}></video>
-        {% if item.caption %}<p class="video-caption">{{ item.caption }}</p>{% endif %}
+        {% if item.caption %}<p class="video-caption">{{ item.short or item.caption }}</p>{% endif %}
     </div>
     {% endfor %}
 </div>
+{% endmacro %}
+
+{#
+  Click-to-load YouTube embed. Renders a local thumbnail (from src/images/,
+  so it goes through responsiveImages) as a link to the video on YouTube;
+  main.js swaps it for a youtube-nocookie iframe on click. Nothing is loaded
+  from YouTube until the visitor asks for it, and without JS the link still
+  opens the video. `start` (seconds) is optional.
+#}
+{% macro youtube(id, title, thumb, sizes="(max-width: 720px) 90vw, 1000px", start=0) %}
+<a class="yt-facade" href="https://www.youtube.com/watch?v={{ id }}{% if start %}&amp;t={{ start }}s{% endif %}" target="_blank" rel="noopener" data-yt-id="{{ id }}" data-yt-title="{{ title }}"{% if start %} data-yt-start="{{ start }}"{% endif %}>
+    <img src="{{ responsiveImages[thumb] | fallbackSrc }}" srcset="{{ responsiveImages[thumb] | srcset }}" sizes="{{ sizes }}" width="1280" height="720" alt="" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true"></span>
+    <span class="visually-hidden">Play video: {{ title }}</span>
+</a>
 {% endmacro %}

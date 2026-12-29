@@ -4,7 +4,7 @@ title: Amir Mano - Research
 description: Amir Mano's research on how musical training shapes the brain, using multimodal MRI, structural connectomics, and naturalistic fMRI.
 nav: research
 ---
-{% from "macros.njk" import photoGrid with context %}
+{% from "macros.njk" import photoGrid, youtube with context %}
 <section id="research">
     <h2>Research Projects</h2>
     <div class="card-grid">
@@ -20,7 +20,8 @@ nav: research
                         research — a two-part piece titled <em>Brain Movement</em> (Part I and Part II, 8 minutes
                         each), recorded with 25 musicians, allowing us to study brain responses to the same rich
                         musical experience across people with different musical backgrounds.
-                        <br><br>
+                    </p>
+                    <p>
                         I am particularly interested in how brain activity unfolds over time and how similar or
                         different neural responses are between musicians. Using
                         <strong>dynamic inter-subject correlation</strong>, I investigate how the brain's response
@@ -46,7 +47,8 @@ nav: research
                         learning</strong>, providing evidence that even a relatively short period of acquiring a new
                         musical skill can be reflected in the brain. This work formed the foundation for my broader
                         interest in understanding how musical training drives neuroplasticity.
-                        <br><br>
+                    </p>
+                    <p>
                         Building on this work, my PhD will expand this design considerably: a longitudinal study
                         with more participants, across multiple musical instruments rather than trumpet alone, using
                         a broader <strong>multimodal MRI approach</strong>. By following people as they learn
@@ -54,13 +56,15 @@ nav: research
                         structure, microstructure, connectivity, and function change throughout the learning
                         process — comparing which aspects of neuroplasticity are shared across instruments and which
                         are shaped by an instrument's specific demands.
-                        <br><br>
+                    </p>
+                    <p>
                         A particular focus of this work is <strong>structural connectomics</strong>: studying the
                         brain not only as a collection of individual regions, but as an interconnected network. This
                         approach allows me to investigate how musical learning may alter the organization of
                         connections between brain regions, providing a broader picture of neuroplasticity and how
                         the brain adapts to complex, long-term skills.
-                        <br><br>
+                    </p>
+                    <p>
                         This research is conducted under the supervision of Prof. Yaniv Assaf, in the
                         <a href="https://yanivassaflab.com/" target="_blank" rel="noopener">Yaniv Assaf Lab</a>.
                     </p>
@@ -75,16 +79,31 @@ nav: research
 
 <section id="media">
     <h2>Research Media</h2>
-    <p class="lead">Photos, videos, and links from my research and conference presentations.</p>
+    <p class="section-intro">Talks, photos, and links from my research and conference presentations.</p>
+
+    <article class="media-card featured-talk" id="ohbm-talk">
+        <p class="eyebrow">Featured talk · OHBM 2026 · Bordeaux, France</p>
+        <h3>Naturalistic fMRI and Instrument-Specific Neural Synchronization in Musicians</h3>
+        {{ youtube("x-8ZBMkQ0E0", "OHBM 2026 talk: Naturalistic fMRI and Instrument-Specific Neural Synchronization in Musicians", "/images/talk-ohbm-2026.jpg") }}
+        <div class="featured-talk-text">
+            <p>
+                My oral presentation in the <em>Higher Cognitive Functions</em> session at the OHBM Annual
+                Meeting — how musical expertise is reflected in brain activity during naturalistic music
+                listening. Recording by the Organization for Human Brain Mapping.
+            </p>
+            <a href="https://www.youtube.com/watch?v=x-8ZBMkQ0E0" target="_blank" rel="noopener" class="text-link">Watch on YouTube ↗</a>
+        </div>
+    </article>
+
     <div class="media-grid">
         <div class="media-card media-card--wide">
             <h3>Photos</h3>
             {{ photoGrid([
-                {src: "/images/research_2.jpg", alt: "Presenting research findings", caption: "Presenting research findings — OHBM Annual Meeting (2026)"},
-                {src: "/images/research_3.jpg", alt: "Amir Mano with his research poster", caption: "With a research poster"},
-                {src: "/images/research_4.jpg", alt: "Best Poster Presentation award certificate", caption: "Best Poster Presentation Award, Israeli Pre-OHBM & ISMRM Conference (2026)", fit: "contain"},
-                {src: "/images/research_5.jpg", alt: "Presenting at a research conference", caption: "Presenting at the Israeli Pre-OHBM & ISMRM Conference (2026)"},
-                {src: "/images/Poster.jpg", alt: "OHBM conference poster", caption: "Poster session, OHBM Annual Meeting", fit: "contain"}
+                {src: "/images/research_2.jpg", alt: "Presenting research findings", caption: "Presenting research findings — OHBM Annual Meeting (2026)", short: "OHBM 2026 talk"},
+                {src: "/images/research_3.jpg", alt: "Amir Mano with his research poster", caption: "With a research poster", short: "With my poster"},
+                {src: "/images/research_4.jpg", alt: "Best Poster Presentation award certificate", caption: "Best Poster Presentation Award, Israeli Pre-OHBM & ISMRM Conference (2026)", short: "Best Poster Award", fit: "contain"},
+                {src: "/images/research_5.jpg", alt: "Presenting at a research conference", caption: "Presenting at the Israeli Pre-OHBM & ISMRM Conference (2026)", short: "Pre-OHBM 2026 talk"},
+                {src: "/images/Poster.jpg", alt: "OHBM conference poster", caption: "Poster session, OHBM Annual Meeting", short: "OHBM poster session", fit: "contain"}
             ]) }}
         </div>
     </div>
@@ -92,10 +111,7 @@ nav: research
     <div class="media-trio">
         <div class="media-card">
             <h3>Lab Video</h3>
-            <div class="video-embed">
-                <iframe src="https://www.youtube.com/embed/hrp00MFREbw"
-                    title="Yaniv Assaf Lab research video" allowfullscreen loading="lazy"></iframe>
-            </div>
+            {{ youtube("hrp00MFREbw", "Yaniv Assaf Lab research video", "/images/lab-video.jpg", "(max-width: 640px) 90vw, 340px") }}
         </div>
         <div class="media-card lab-card">
             <h3>Yaniv Assaf Lab</h3>
@@ -114,3 +130,19 @@ nav: research
 <section id="research-cta" class="page-cta">
     <p>Want the full picture? <a href="{{ '/cv/' | url }}">View my CV</a> or <a href="{{ '/contact/' | url }}">get in touch</a>.</p>
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Naturalistic fMRI and Instrument-Specific Neural Synchronization in Musicians — OHBM 2026",
+  "description": "Amir Mano's oral presentation in the Higher Cognitive Functions session of the OHBM 2026 Annual Meeting (Bordeaux, France): how musical expertise is reflected in brain activity during naturalistic music listening.",
+  "thumbnailUrl": "{{ site.url }}/images/talk-ohbm-2026.jpg",
+  "uploadDate": "2026-12-12",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/x-8ZBMkQ0E0",
+  "url": "https://www.youtube.com/watch?v=x-8ZBMkQ0E0",
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "Organization for Human Brain Mapping", "url": "https://www.humanbrainmapping.org/" },
+  "creator": { "@type": "Person", "name": "Amir Mano", "url": "{{ site.url }}/" }
+}
+</script>

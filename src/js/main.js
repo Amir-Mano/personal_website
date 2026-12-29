@@ -42,6 +42,30 @@
     });
   }
 
+  // Click-to-load YouTube (see the `youtube` macro): swap the thumbnail link
+  // for a privacy-enhanced embed only once the visitor asks to play.
+  // Modified clicks (new tab/window) keep the plain link behaviour.
+  document.querySelectorAll(".yt-facade[data-yt-id]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      var start = link.getAttribute("data-yt-start");
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + link.getAttribute("data-yt-id") +
+        "?autoplay=1&rel=0" + (start ? "&start=" + start : "");
+      iframe.title = link.getAttribute("data-yt-title") || "YouTube video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      // YouTube refuses to play (error 153) when it receives no referrer.
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      var frame = document.createElement("div");
+      frame.className = "yt-facade";
+      frame.appendChild(iframe);
+      link.replaceWith(frame);
+      iframe.focus();
+    });
+  });
+
   if (lightbox) {
     var lightboxImg = lightbox.querySelector("img");
     var closeBtn = lightbox.querySelector(".lightbox-close");

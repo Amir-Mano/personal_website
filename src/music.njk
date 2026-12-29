@@ -4,7 +4,7 @@ title: Amir Mano - Music
 description: Amir Mano's music journey as a trombonist, including performances and recordings.
 nav: music
 ---
-{% from "macros.njk" import photoGrid, videoGrid with context %}
+{% from "macros.njk" import videoGrid with context %}
 <section id="music">
     <h2>My Music Journey</h2>
     <div class="card-grid">
@@ -22,7 +22,7 @@ nav: music
                     </p>
                 </div>
                 <div class="card-image">
-                    <img src="{{ responsiveImages['/images/Trombone2.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/Trombone2.jpg'] | srcset }}" sizes="(max-width: 720px) 90vw, 450px" width="800" height="1200" alt="Amir Mano performing live on trombone" loading="lazy">
+                    <img src="{{ responsiveImages['/images/Trombone2.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/Trombone2.jpg'] | srcset }}" data-full="{{ '/images/Trombone2.jpg' | url }}" data-lightbox data-caption="Playing live on stage" sizes="(max-width: 720px) 90vw, 450px" width="800" height="1200" alt="Amir Mano performing live on trombone" loading="lazy">
                 </div>
             </div>
         </div>
@@ -43,7 +43,7 @@ nav: music
                     </p>
                 </div>
                 <div class="card-image">
-                    <img src="{{ responsiveImages['/images/Trombone1.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/Trombone1.jpg'] | srcset }}" sizes="(max-width: 720px) 90vw, 450px" width="900" height="1200" alt="Amir Mano with his trombone" loading="lazy">
+                    <img src="{{ responsiveImages['/images/Trombone1.jpg'] | fallbackSrc }}" srcset="{{ responsiveImages['/images/Trombone1.jpg'] | srcset }}" data-full="{{ '/images/Trombone1.jpg' | url }}" data-lightbox data-caption="Ready to perform" sizes="(max-width: 720px) 90vw, 450px" width="900" height="1200" alt="Amir Mano with his trombone" loading="lazy">
                 </div>
             </div>
         </div>
@@ -52,7 +52,7 @@ nav: music
 
 <section id="media">
     <h2>Music Media</h2>
-    <p class="lead">Recordings, performance videos, and photos from over 20 years on trombone.</p>
+    <p class="lead">Recordings and performance videos from over 20 years on trombone.</p>
 
     <div class="media-grid">
         <div class="media-card">
@@ -70,18 +70,12 @@ nav: music
 
     <h3 class="media-subheading">Performance Videos</h3>
     {{ videoGrid([
-        {src: "/videos/band-vocals-keys-horns.mp4", poster: "/videos/band-vocals-keys-horns.jpg", caption: "With the band — vocals, keys, and horns"},
-        {src: "/videos/trombone-solo-closeup.mp4", poster: "/videos/trombone-solo-closeup.jpg", caption: "A close-up mid-solo", tall: true},
-        {src: "/videos/on-stage-mid-song.mp4", poster: "/videos/on-stage-mid-song.jpg", caption: "On stage, mid-song"},
-        {src: "/videos/band-brass-spotlight.mp4", poster: "/videos/band-brass-spotlight.jpg", caption: "With the band, brass in the spotlight"}
+        {src: "/videos/band-vocals-keys-horns.mp4", poster: "/videos/band-vocals-keys-horns.jpg", caption: "With the band — vocals, keys, and horns", short: "Full band"},
+        {src: "/videos/trombone-solo-closeup.mp4", poster: "/videos/trombone-solo-closeup.jpg", caption: "A close-up mid-solo", short: "Solo close-up", tall: true},
+        {src: "/videos/on-stage-mid-song.mp4", poster: "/videos/on-stage-mid-song.jpg", caption: "On stage, mid-song", short: "Live on stage"},
+        {src: "/videos/band-brass-spotlight.mp4", poster: "/videos/band-brass-spotlight.jpg", caption: "With the band, brass in the spotlight", short: "Brass section"}
     ]) }}
 
-    <h3 class="media-subheading">Photos</h3>
-    {{ photoGrid([
-        {src: "/images/Trombone1.jpg", alt: "Amir Mano with his trombone", caption: "Ready to perform"},
-        {src: "/images/Trombone2.jpg", alt: "Amir Mano performing live on trombone", caption: "Playing live on stage"},
-        {src: "/images/Trombone3.jpg", alt: "Amir Mano with his trombone outdoors", caption: "Playing among the city skyline"}
-    ]) }}
 </section>
 
 <section id="music-cta" class="page-cta">
