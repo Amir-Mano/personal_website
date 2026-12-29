@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ description }}">
-    <meta name="theme-color" content="#6d28d9" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1e1336" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#6d28d9">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
@@ -26,7 +24,10 @@
     <link rel="manifest" href="{{ '/manifest.json' | url }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <title>{{ title }}</title>
-    <link rel="preload" href="{{ '/fonts/poppins-latin-400-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="{{ '/css/styles.css' | url }}">
     <script type="application/ld+json">
     {
@@ -58,23 +59,14 @@
 
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    {# Full hero on the home page only; every other page gets a compact name
-       bar, so on phones the page's own content starts above the fold. #}
-    {% if nav == "home" %}
     <header>
         <h1>Amir Mano</h1>
         <p class="header-identity">Neuroscientist · Musician</p>
         <p class="header-tagline">
             <span>Studying how music changes the brain</span>
-            <span>PhD Candidate in Computational Neuroscience · <span class="nowrap">Tel Aviv University</span></span>
+            <span>PhD Candidate in Computational Neuroscience · Tel Aviv University</span>
         </p>
     </header>
-    {% else %}
-    <header class="header--compact">
-        <p class="header-name"><a href="{{ '/' | url }}">Amir Mano</a></p>
-        <p class="header-identity">Neuroscientist · Musician</p>
-    </header>
-    {% endif %}
 
     <nav>
         <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"

@@ -19,18 +19,3 @@
     {% endfor %}
 </div>
 {% endmacro %}
-
-{#
-  Click-to-load YouTube embed. Renders a local thumbnail (from src/images/,
-  so it goes through responsiveImages) as a link to the video on YouTube;
-  main.js swaps it for a youtube-nocookie iframe on click. Nothing is loaded
-  from YouTube until the visitor asks for it, and without JS the link still
-  opens the video. `start` (seconds) is optional.
-#}
-{% macro youtube(id, title, thumb, sizes="(max-width: 720px) 90vw, 1000px", start=0) %}
-<a class="yt-facade" href="https://www.youtube.com/watch?v={{ id }}{% if start %}&amp;t={{ start }}s{% endif %}" target="_blank" rel="noopener" data-yt-id="{{ id }}" data-yt-title="{{ title }}"{% if start %} data-yt-start="{{ start }}"{% endif %}>
-    <img src="{{ responsiveImages[thumb] | fallbackSrc }}" srcset="{{ responsiveImages[thumb] | srcset }}" sizes="{{ sizes }}" width="1280" height="720" alt="" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true"></span>
-    <span class="visually-hidden">Play video: {{ title }}</span>
-</a>
-{% endmacro %}

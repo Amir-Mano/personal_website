@@ -42,46 +42,6 @@
     });
   }
 
-  // Click-to-load YouTube (see the `youtube` macro): swap the thumbnail link
-  // for a privacy-enhanced embed only once the visitor asks to play.
-  // Modified clicks (new tab/window) keep the plain link behaviour.
-  document.querySelectorAll(".yt-facade[data-yt-id]").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
-      event.preventDefault();
-      var start = link.getAttribute("data-yt-start");
-      var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + link.getAttribute("data-yt-id") +
-        "?autoplay=1&rel=0" + (start ? "&start=" + start : "");
-      iframe.title = link.getAttribute("data-yt-title") || "YouTube video";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      var frame = document.createElement("div");
-      frame.className = "yt-facade";
-      frame.appendChild(iframe);
-      link.replaceWith(frame);
-      iframe.focus();
-    });
-  });
-
-  // Copy-to-clipboard buttons start hidden and are only shown where the
-  // Clipboard API exists (it needs a secure context), so no dead button.
-  if (navigator.clipboard) {
-    document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
-      var status = btn.parentNode.querySelector(".copy-status");
-      btn.hidden = false;
-      btn.addEventListener("click", function () {
-        navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
-          if (status) status.textContent = "Copied!";
-        }, function () {
-          if (status) status.textContent = "Copy failed";
-        });
-        setTimeout(function () { if (status) status.textContent = ""; }, 2500);
-      });
-    });
-  }
-
   if (lightbox) {
     var lightboxImg = lightbox.querySelector("img");
     var closeBtn = lightbox.querySelector(".lightbox-close");
